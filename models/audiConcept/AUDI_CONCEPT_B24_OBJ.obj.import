@@ -4,14 +4,11 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://2ayd8qghecbn"
-path="res://.godot/imported/AUDI_CONCEPT_B24_OBJ.obj-c4c1f9104ab8080911971890d6dab146.mesh"
+valid=false
 
 [deps]
 
-files=["res://.godot/imported/AUDI_CONCEPT_B24_OBJ.obj-c4c1f9104ab8080911971890d6dab146.mesh"]
-
 source_file="res://models/audiConcept/AUDI_CONCEPT_B24_OBJ.obj"
-dest_files=["res://.godot/imported/AUDI_CONCEPT_B24_OBJ.obj-c4c1f9104ab8080911971890d6dab146.mesh", "res://.godot/imported/AUDI_CONCEPT_B24_OBJ.obj-c4c1f9104ab8080911971890d6dab146.mesh"]
 
 [params]
 
