@@ -14,7 +14,7 @@ label_velocimetro = NodePath("Velocimetro")
 velocidad_maxima = 100.0
 aceleracion = 20.0
 frenado_inercia = 20.0
-limite_agarre = 400.0
+limite_agarre = 500.0
 tolerancia_derrape = 0.2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1788524861]

@@ -33,12 +33,15 @@ class_name SlotCarController
 @export var tiempo_penalizacion: float = 3.0
 @export var fuerza_desvio_derecha: float = 4.0
 
+@export var es_npc: bool = false
+
 signal vuelta_completada(numero: int)
 
 var velocidad_actual: float = 0.0
 var distancia_recorrida: float = 0.0 # metros desde la salida
 var vueltas: int = 0
 var esta_descarrilado: bool = false
+var carrera_finalizada: bool = false
 var tiempo_sobrepasando_limite: float = 0.0
 var _curva: Curve3D
 var _longitud_pista: float = 0.0
@@ -47,8 +50,12 @@ var _longitud_pista: float = 0.0
 @onready var vueltas_j_1: Label = $"../CanvasLayer/UI/MarginContainer/Vueltas/HBoxContainer/vueltas_J1"
 
 func _ready() -> void:
+	if accion_acelerar == &"acelerar_j2" and DatosPartida.contra_npc:
+		es_npc = true
+	
 	freeze = true
 	_aplicar_apariencia()
+	
 	if guia_carril and guia_carril.get_parent() is Path3D:
 		var path := guia_carril.get_parent() as Path3D
 		_curva = path.curve
@@ -147,16 +154,46 @@ func _physics_process(delta: float) -> void:
 	if esta_descarrilado or not guia_carril:
 		return
 
+	if carrera_finalizada:
+		velocidad_actual = move_toward(velocidad_actual, 0.0, frenado_inercia * 2.0 * delta)
+		_mover_por_carril(delta)
+		return
+
 	_gestionar_aceleracion(delta)
 	_mover_por_carril(delta)
 	_comprobar_descarrilamiento(delta)
 
 func _gestionar_aceleracion(delta: float) -> void:
+	if es_npc:
+		_gestionar_ia(delta)
+		return
+
 	if Input.is_action_pressed(accion_acelerar):
 		velocidad_actual = move_toward(velocidad_actual, velocidad_maxima, aceleracion * delta)
 	else:
 		velocidad_actual = move_toward(velocidad_actual, 0.0, frenado_inercia * delta)
 
+func _gestionar_ia(delta: float) -> void:
+	if not _curva or _longitud_pista <= 0.0:
+		return
+
+	# Mira 4 metros por delante para anticipar curvas y evitar descarrilar
+	var prog_actual := guia_carril.progress
+	var prog_futuro := fposmod(prog_actual + 4.0, _longitud_pista)
+	var dir_actual := -_curva.sample_baked_with_rotation(prog_actual).basis.z
+	var dir_futura := -_curva.sample_baked_with_rotation(prog_futuro).basis.z
+	var angulo_proximo := rad_to_deg(dir_actual.angle_to(dir_futura))
+
+	# Calcula una velocidad segura según lo cerrada que sea la curva (al 90% del ritmo óptimo)
+	var velocidad_objetivo := velocidad_maxima * 0.92
+	if angulo_proximo > 2.0:
+		var vel_segura := sqrt(limite_agarre / (angulo_proximo * 0.05)) * 0.9
+		velocidad_objetivo = minf(velocidad_objetivo, maxf(vel_segura, 8.0))
+
+	if velocidad_actual < velocidad_objetivo:
+		velocidad_actual = move_toward(velocidad_actual, velocidad_objetivo, aceleracion * delta)
+	else:
+		velocidad_actual = move_toward(velocidad_actual, velocidad_objetivo, frenado_inercia * 1.5 * delta)
 func _mover_por_carril(delta: float) -> void:
 	# PathFollow3D avanza directamente en metros reales
 	var avance := velocidad_actual * delta
@@ -243,3 +280,9 @@ func distancia_vuelta_actual() -> float:
 	if _longitud_pista <= 0.0:
 		return 0.0
 	return fposmod(distancia_recorrida, _longitud_pista)
+
+## Vueltas exactas con decimales (0.0 en salida, 1.0 al completar la primera).
+func progreso_carrera() -> float:
+	if _longitud_pista <= 0.0:
+		return 0.0
+	return distancia_recorrida / _longitud_pista

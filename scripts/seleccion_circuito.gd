@@ -20,7 +20,8 @@ func _elegir_mapa(ruta: String, nombre: String) -> void:
 	label_seleccionado.text = "Seleccionado: " + nombre
 
 func _on_jugar_pressed() -> void:
-	get_tree().change_scene_to_file(mapa_actual)
+	DatosPartida.ruta_circuito = mapa_actual
+	get_tree().change_scene_to_file("res://scenes/configurar_partida.tscn")
 
 func _on_volver_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
