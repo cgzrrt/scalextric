@@ -3,6 +3,11 @@ class_name leveleditor
 
 @export var level_name : String 
 @onready var tile_map: TileMap = $TileMap
+@onready var volver: Button = $CanvasLayer/LadoIzquierdo/MarginContainer/GridContainer/volver
+@onready var bajar: Button = $CanvasLayer/LadoIzquierdo/MarginContainer/GridContainer/nivel/HBoxContainer/bajar
+@onready var subir: Button = $CanvasLayer/LadoIzquierdo/MarginContainer/GridContainer/nivel/HBoxContainer/subir
+@onready var lapiz: Button = $CanvasLayer/LadoDerechos/MarginContainer/GridContainer/HBoxContainer/lapiz
+@onready var goma: Button = $CanvasLayer/LadoDerechos/MarginContainer/GridContainer/HBoxContainer/goma
 
 # var road_generator : BSPGenerator
 var tile_size : float
@@ -30,5 +35,6 @@ func _input(event : InputEvent):
 		pass
 
 func move_camera(v : Vector2i):
-	camera_tile_pos += v
-	$Camera2D.position = $Camera2D.position + Vector2(tile_map.tile_set.tile_size*v)
+	pass
+	# camera_tile_pos += v
+	# $Camera2D.position = $Camera2D.position + Vector2(tile_map.tile_set.tile_size*v)
