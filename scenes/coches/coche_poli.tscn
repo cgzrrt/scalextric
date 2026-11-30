@@ -1,15 +1,19 @@
-[gd_scene format=3 uid="uid://6lqggwudr4fr"]
+[gd_scene format=3 uid="uid://01iqgwn4r33a"]
 
-[ext_resource type="Script" uid="uid://dflaapam61rh7" path="res://scripts/coche.gd" id="1_4bayn"]
-[ext_resource type="ArrayMesh" uid="uid://e7k1x0mp8oqt" path="res://models/Car.obj" id="1_o4fc0"]
+[ext_resource type="Script" uid="uid://dflaapam61rh7" path="res://scripts/coche.gd" id="1_6jogi"]
+[ext_resource type="Texture2D" uid="uid://blow76nprkrtk" path="res://assets/cars/policia/car5_police.png" id="2_6jogi"]
+[ext_resource type="ArrayMesh" uid="uid://dsc1fucgsq0a" path="res://assets/cars/policia/Car5_Police.obj" id="3_iw4jm"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3onqv"]
 size = Vector3(1, 0.6032715, 1.4755859)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ujgol"]
+albedo_texture = ExtResource("2_6jogi")
+
 [node name="Coche" type="RigidBody3D" unique_id=518288785 node_paths=PackedStringArray("label_velocimetro")]
 collision_mask = 3
 freeze = true
-script = ExtResource("1_4bayn")
+script = ExtResource("1_6jogi")
 label_velocimetro = NodePath("Velocimetro")
 velocidad_maxima = 100.0
 aceleracion = 20.0
@@ -22,11 +26,12 @@ transform = Transform3D(0.5426689, 0, 0, 0, 0.85803986, 0, 0, 0, 1.0447541, 0, 0
 shape = SubResource("BoxShape3D_3onqv")
 
 [node name="Carroceria" type="MeshInstance3D" parent="." unique_id=1858971385]
-transform = Transform3D(0.32518497, 0, 0, 0, 0.32518497, 0, 0, 0, 0.32518497, -0.023287302, 0.012723838, 0.0022577553)
-mesh = ExtResource("1_o4fc0")
+transform = Transform3D(-0.32518497, 0, -2.8428573e-08, 0, 0.32518497, 0, 2.8428573e-08, 0, -0.32518497, -0.023287302, 0.012723838, 0.0022577553)
+material_override = SubResource("StandardMaterial3D_ujgol")
+mesh = ExtResource("3_iw4jm")
 
 [node name="Velocimetro" type="Label3D" parent="." unique_id=27511083]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2757725, 0)
 offset = Vector2(0, 1.5)
 billboard = 1
 text = "0"

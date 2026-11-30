@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cd15xi1v7r28b"]
+
+[ext_resource type="Theme" uid="uid://dy787fhwwohjn" path="res://assets/themes/road_theme.tres" id="1_20roy"]
+[ext_resource type="Script" uid="uid://dlhbfhcfuvi21" path="res://scripts/seleccion_coche.gd" id="1_i7r1p"]
+[ext_resource type="Script" uid="uid://wkp2xapfpx6t" path="res://scripts/coche_info.gd" id="3_6w6dv"]
+[ext_resource type="Resource" uid="uid://bvhodu2eaagxo" path="res://assets/cars/tres/amarillo.tres" id="4_lp821"]
+[ext_resource type="Resource" uid="uid://cd8vd3r3ebt3m" path="res://assets/cars/tres/correos.tres" id="5_uhcvs"]
+[ext_resource type="Resource" uid="uid://ctm36du4r8hhs" path="res://assets/cars/tres/furgo.tres" id="6_tvm6q"]
+[ext_resource type="Resource" uid="uid://dhyb4xofdygsw" path="res://assets/cars/tres/mini.tres" id="7_kag2t"]
+[ext_resource type="Resource" uid="uid://bqcgi8ak8hj3s" path="res://assets/cars/tres/policia.tres" id="8_vy2qx"]
+[ext_resource type="Texture2D" uid="uid://qykxrv3fgsda" path="res://textures/Scalextric_C8213_1.jpg" id="9_lp821"]
+[ext_resource type="AudioStream" uid="uid://cwnn3ul4546by" path="res://assets/audio/ChillMenu.wav" id="10_uhcvs"]
+
+[node name="Control" type="Control" unique_id=933619146]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 3.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_20roy")
+script = ExtResource("1_i7r1p")
+catalogo = Array[ExtResource("3_6w6dv")]([ExtResource("4_lp821"), ExtResource("5_uhcvs"), ExtResource("6_tvm6q"), ExtResource("7_kag2t"), ExtResource("8_vy2qx")])
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1461659675]
+layout_mode = 0
+offset_left = 528.5
+offset_top = 349.5
+offset_right = 623.5
+offset_bottom = 349.5
+texture = ExtResource("9_lp821")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1484510718]
+stream = ExtResource("10_uhcvs")
+autoplay = true

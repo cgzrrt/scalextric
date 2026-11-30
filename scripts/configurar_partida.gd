@@ -19,7 +19,7 @@ func _elegir_modo(es_npc: bool) -> void:
 func _on_jugar_pressed() -> void:
 	spin_vueltas.apply()
 	DatosPartida.vueltas_objetivo = int(spin_vueltas.value)
-	get_tree().change_scene_to_file(DatosPartida.ruta_circuito)
+	get_tree().change_scene_to_file("res://scenes/elegir_coche.tscn")
 
 func _on_volver_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/seleccion_circuito.tscn")

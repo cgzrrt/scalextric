@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://m1o63c14s6u8"]
 
 [ext_resource type="Script" uid="uid://4rr6chsob0in" path="res://scripts/configurar_partida.gd" id="1_1fluh"]
+[ext_resource type="Theme" uid="uid://dy787fhwwohjn" path="res://assets/themes/road_theme.tres" id="1_vnhg5"]
+[ext_resource type="Texture2D" uid="uid://qykxrv3fgsda" path="res://textures/Scalextric_C8213_1.jpg" id="3_yvvar"]
+[ext_resource type="AudioStream" uid="uid://cwnn3ul4546by" path="res://assets/audio/ChillMenu.wav" id="4_ltbrk"]
 
 [node name="ConfigurarPartida" type="Control" unique_id=1772800704]
 layout_mode = 3
@@ -9,7 +12,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_vnhg5")
 script = ExtResource("1_1fluh")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2105420141]
+layout_mode = 0
+offset_left = 528.5
+offset_top = 349.5
+offset_right = 623.5
+offset_bottom = 349.5
+texture = ExtResource("3_yvvar")
+expand_mode = 1
+stretch_mode = 3
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=736610914]
 custom_minimum_size = Vector2(340, 0)
@@ -74,3 +88,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 text = "Volver"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1962298759]
+stream = ExtResource("4_ltbrk")
+autoplay = true

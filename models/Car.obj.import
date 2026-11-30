@@ -3,15 +3,12 @@
 importer="wavefront_obj"
 importer_version=1
 type="Mesh"
-uid="uid://e7k1x0mp8oqt"
-path="res://.godot/imported/Car.obj-06dbd3f307622f64695cd04c20b6206e.mesh"
+uid="uid://re200baikuhb"
+valid=false
 
 [deps]
 
-files=["res://.godot/imported/Car.obj-06dbd3f307622f64695cd04c20b6206e.mesh"]
-
 source_file="res://models/Car.obj"
-dest_files=["res://.godot/imported/Car.obj-06dbd3f307622f64695cd04c20b6206e.mesh", "res://.godot/imported/Car.obj-06dbd3f307622f64695cd04c20b6206e.mesh"]
 
 [params]
 

@@ -54,6 +54,7 @@ func _ready() -> void:
 		es_npc = true
 	
 	freeze = true
+	_aplicar_seleccion()
 	_aplicar_apariencia()
 	
 	if guia_carril and guia_carril.get_parent() is Path3D:
@@ -286,3 +287,20 @@ func progreso_carrera() -> float:
 	if _longitud_pista <= 0.0:
 		return 0.0
 	return distancia_recorrida / _longitud_pista
+	
+
+func _aplicar_seleccion() -> void:
+	var info: CocheInfo = DatosPartida.coche_j1 if accion_acelerar == &"acelerar_j1" else DatosPartida.coche_j2
+	if info == null:
+		return  # sin selección, se respeta lo que diga la escena del circuito
+	modelo = null  # anula el modelo que ponga la escena del circuito
+	malla_carroceria = info.malla
+	rotacion_y_modelo = info.rotacion_y_modelo
+	velocidad_maxima = info.velocidad_maxima
+	aceleracion = info.aceleracion
+	limite_agarre = info.limite_agarre
+	var carroceria := get_node_or_null("Carroceria") as MeshInstance3D
+	if carroceria:
+		var mat := StandardMaterial3D.new()
+		mat.albedo_texture = info.textura
+		carroceria.material_override = mat

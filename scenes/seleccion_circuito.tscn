@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://froklsu4lpv7"]
 
+[ext_resource type="Theme" uid="uid://dy787fhwwohjn" path="res://assets/themes/road_theme.tres" id="1_vk8ql"]
 [ext_resource type="Script" uid="uid://te3ugmq4bu7m" path="res://scripts/seleccion_circuito.gd" id="1_wkfir"]
+[ext_resource type="Texture2D" uid="uid://qykxrv3fgsda" path="res://textures/Scalextric_C8213_1.jpg" id="3_g4ak6"]
+[ext_resource type="AudioStream" uid="uid://cwnn3ul4546by" path="res://assets/audio/ChillMenu.wav" id="4_jgfou"]
 
 [node name="SeleccionCircuito" type="Control" unique_id=315731985]
 layout_mode = 3
@@ -9,7 +12,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_vk8ql")
 script = ExtResource("1_wkfir")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1953918792]
+layout_mode = 0
+offset_left = 528.5
+offset_top = 349.5
+offset_right = 623.5
+offset_bottom = 349.5
+texture = ExtResource("3_g4ak6")
+expand_mode = 1
+stretch_mode = 3
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=537261765]
 custom_minimum_size = Vector2(320, 0)
@@ -56,3 +70,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Volver
 "
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=942853233]
+stream = ExtResource("4_jgfou")
+autoplay = true

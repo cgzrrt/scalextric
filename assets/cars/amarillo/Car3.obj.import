@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://d3rym7717l4hg"
+path="res://.godot/imported/Car3.obj-2cabf204705e6b2aa888d1678c9450ce.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Car3.obj-2cabf204705e6b2aa888d1678c9450ce.mesh"]
+
+source_file="res://assets/cars/amarillo/Car3.obj"
+dest_files=["res://.godot/imported/Car3.obj-2cabf204705e6b2aa888d1678c9450ce.mesh", "res://.godot/imported/Car3.obj-2cabf204705e6b2aa888d1678c9450ce.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

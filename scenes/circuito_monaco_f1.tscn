@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cjrj6sk0alxkt" path="res://scenes/circuito.tscn" id="1_ldtvx"]
 [ext_resource type="Texture2D" uid="uid://2buyit5ib3mt" path="res://assets/cielos/cozy-sky-sunset/cozy-sky-sunset_4k.exr" id="2_kqxtc"]
+[ext_resource type="Theme" uid="uid://dy787fhwwohjn" path="res://assets/themes/road_theme.tres" id="3_kqxtc"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_gi4lc"]
 panorama = ExtResource("2_kqxtc")
@@ -98,6 +99,9 @@ distancia = Vector3(0, 5, 8)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.32016, 0, 0)
 distancia = Vector3(0, 5, 8)
 
+[node name="CabeceraJugadores" parent="CanvasLayer/UI" parent_id_path=PackedInt32Array(493280131) index="2" unique_id=1204616813]
+theme = ExtResource("3_kqxtc")
+
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" parent_id_path=PackedInt32Array(1205453498) index="1" unique_id=1752988435]
 anchors_preset = 8
 anchor_left = 0.5
@@ -110,6 +114,7 @@ offset_right = 57.0
 offset_bottom = 47.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_kqxtc")
 
 [node name="LabelGanador" type="Label" parent="CanvasLayer/VBoxContainer" index="0" unique_id=1533456412]
 layout_mode = 2
@@ -120,6 +125,7 @@ layout_mode = 2
 horizontal_alignment = 1
 
 [node name="CabeceraJugadores" type="HBoxContainer" parent="CanvasLayer" parent_id_path=PackedInt32Array(1205453498) index="2" unique_id=369661102]
+visible = false
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 12.0

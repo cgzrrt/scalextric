@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CocheInfo" format=3 uid="uid://dhyb4xofdygsw"]
+
+[ext_resource type="Script" uid="uid://wkp2xapfpx6t" path="res://scripts/coche_info.gd" id="1_info"]
+[ext_resource type="ArrayMesh" uid="uid://c4empqfcp0etb" path="res://assets/cars/mini/Car7.obj" id="2_malla"]
+[ext_resource type="Texture2D" uid="uid://dwkkynj2dfxuo" path="res://assets/cars/mini/car7.png" id="3_tex"]
+
+[resource]
+script = ExtResource("1_info")
+nombre = "Mini"
+malla = ExtResource("2_malla")
+textura = ExtResource("3_tex")
+rotacion_y_modelo = 180.0

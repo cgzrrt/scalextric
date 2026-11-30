@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://6lqggwudr4fr"]
+
+[ext_resource type="Script" uid="uid://dflaapam61rh7" path="res://scripts/coche.gd" id="1_4bayn"]
+[ext_resource type="ArrayMesh" uid="uid://d3rym7717l4hg" path="res://assets/cars/amarillo/Car3.obj" id="2_4bayn"]
+[ext_resource type="Texture2D" uid="uid://bvfbm4jiiy4mo" path="res://assets/cars/amarillo/car3_yellow.png" id="2_41bq3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3onqv"]
+size = Vector3(1, 0.6032715, 1.4755859)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3h0sa"]
+albedo_texture = ExtResource("2_41bq3")
+
+[node name="Coche" type="RigidBody3D" unique_id=518288785 node_paths=PackedStringArray("label_velocimetro")]
+collision_mask = 3
+freeze = true
+script = ExtResource("1_4bayn")
+label_velocimetro = NodePath("Velocimetro")
+velocidad_maxima = 100.0
+aceleracion = 20.0
+frenado_inercia = 20.0
+limite_agarre = 500.0
+tolerancia_derrape = 0.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1788524861]
+transform = Transform3D(0.5426689, 0, 0, 0, 0.85803986, 0, 0, 0, 1.0447541, 0, 0.3162064, 0.048461914)
+shape = SubResource("BoxShape3D_3onqv")
+
+[node name="Carroceria" type="MeshInstance3D" parent="." unique_id=1858971385]
+transform = Transform3D(0.32518497, 0, 0, 0, 0.32518497, 0, 0, 0, 0.32518497, -0.023287302, 0.012723838, 0.0022577553)
+material_override = SubResource("StandardMaterial3D_3h0sa")
+mesh = ExtResource("2_4bayn")
+
+[node name="Velocimetro" type="Label3D" parent="." unique_id=27511083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+offset = Vector2(0, 1.5)
+billboard = 1
+text = "0"
+font_size = 100

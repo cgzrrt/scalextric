@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://3ai11q7f6gkv" path="res://assets/cielos/cozy-sky-day/cozy-sky-day_2k.exr" id="2_twtvm"]
 [ext_resource type="Material" uid="uid://dehicpo6uisv1" path="res://textures/Materials_Ground_Dirt_01/JPEG/GroundDirt_01/gravilla.tres" id="3_qh82h"]
 [ext_resource type="Material" uid="uid://vwi4kihrhvwd" path="res://textures/Materials_Ground_Dirt_01/JPEG/mountain/mountain.tres" id="4_twtvm"]
+[ext_resource type="Theme" uid="uid://dy787fhwwohjn" path="res://assets/themes/road_theme.tres" id="6_0odkd"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_pqj1p"]
 panorama = ExtResource("2_twtvm")
@@ -380,6 +381,9 @@ collision_mask = 0
 [node name="Chunk_3_4_Col" type="CollisionShape3D" parent="LowPolyTerrainManager_Collisions/Static_Chunk_3_4" index="0" unique_id=213305415]
 shape = SubResource("ConcavePolygonShape3D_b64m8")
 
+[node name="VBoxContainer" parent="CanvasLayer/UI" parent_id_path=PackedInt32Array(493280131) index="1" unique_id=1385077886]
+theme = ExtResource("6_0odkd")
+
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" parent_id_path=PackedInt32Array(1205453498) index="1" unique_id=1112045454]
 anchors_preset = 8
 anchor_left = 0.5
@@ -392,6 +396,7 @@ offset_right = 57.0
 offset_bottom = 47.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("6_0odkd")
 
 [node name="LabelGanador" type="Label" parent="CanvasLayer/VBoxContainer" index="0" unique_id=1903994827]
 layout_mode = 2
@@ -402,6 +407,7 @@ layout_mode = 2
 horizontal_alignment = 1
 
 [node name="CabeceraJugadores" type="HBoxContainer" parent="CanvasLayer" parent_id_path=PackedInt32Array(1205453498) index="2" unique_id=400054640]
+visible = false
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 12.0

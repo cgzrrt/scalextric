@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://duymars6yhsbi"]
 
+[ext_resource type="Theme" uid="uid://dy787fhwwohjn" path="res://assets/themes/road_theme.tres" id="1_ekxnf"]
 [ext_resource type="Script" uid="uid://0klmapfv3clo" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://qykxrv3fgsda" path="res://textures/Scalextric_C8213_1.jpg" id="3_bqqt6"]
+[ext_resource type="AudioStream" uid="uid://cwnn3ul4546by" path="res://assets/audio/ChillMenu.wav" id="4_wu84c"]
 
 [node name="main_menu" type="Control" unique_id=925512435]
 layout_mode = 3
@@ -9,7 +12,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_ekxnf")
 script = ExtResource("1_l6cm7")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=360747877]
+layout_mode = 0
+offset_left = 528.5
+offset_top = 349.5
+offset_right = 623.5
+offset_bottom = 349.5
+texture = ExtResource("3_bqqt6")
+expand_mode = 1
+stretch_mode = 3
 
 [node name="GridContainer" type="GridContainer" parent="." unique_id=1358085520]
 layout_mode = 1
@@ -35,6 +49,10 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Salir
 "
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=110776468]
+stream = ExtResource("4_wu84c")
+autoplay = true
 
 [connection signal="button_down" from="GridContainer/Jugar" to="." method="_on_jugar_button_down"]
 [connection signal="button_down" from="GridContainer/Salir" to="." method="_on_salir_button_down"]
